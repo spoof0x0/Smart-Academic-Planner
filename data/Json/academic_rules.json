@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.1",
+  "source": "Bylaws and Curriculum for Credit Hours Programs 2023",
+  "credit_hour_limits": {
+    "type": "cumulative_gpa_based",
+    "rules": [
+      {
+        "min_gpa": 0.0,
+        "max_gpa": 1.0,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "max_credit_hours": 12
+      },
+      {
+        "min_gpa": 1.0,
+        "max_gpa": 2.0,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "max_credit_hours": 14
+      },
+      {
+        "min_gpa": 2.0,
+        "max_gpa": 3.0,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "max_credit_hours": 18
+      },
+      {
+        "min_gpa": 3.0,
+        "max_gpa": 4.0,
+        "min_inclusive": true,
+        "max_inclusive": true,
+        "max_credit_hours": 21
+      }
+    ],
+    "graduation_semester_extra_course": "allowed_with_faculty_council_approval",
+    "min_credit_hours": {
+      "value": 12,
+      "status": "assumed",
+      "note": "No explicit minimum in the bylaw; tuition is charged for at least 12 credit hours unless fewer remain for graduation (Article 14)"
+    },
+    "source": "Article 17, Table 2"
+  },
+  "summer_semester": {
+    "max_courses": 2,
+    "max_courses_if_graduating_in_summer": 3,
+    "graduation_projects_allowed": false,
+    "course_availability": "depends_on_official_offerings",
+    "mandatory_summer_categories": [
+      "summer"
+    ],
+    "source": "Article 17"
+  },
+  "gpa_calculation": {
+    "repeated_course_policy": "failed_retake_second_grade_improvement_highest_grade",
+    "description": "A failed course that is retaken is graded at most B+ and the second grade replaces the first in the cumulative GPA. Improving a passed course (maximum 5 courses, no limit when lifting a warning or meeting graduation requirements) counts the highest grade. All grades stay in the transcript.",
+    "retake_failed_course": {
+      "max_grade": "B+",
+      "gpa_uses": "second_grade",
+      "failed_elective_replaced_by_another_elective": "actual_grade"
+    },
+    "improvement": {
+      "max_courses": 5,
+      "exempt_when": [
+        "lifting_academic_warning",
+        "meeting_graduation_requirements"
+      ],
+      "gpa_uses": "highest_grade"
+    },
+    "retake_attempts_limit": null,
+    "pass_grade": "D",
+    "grading_scale": [
+      {
+        "grade": "A+",
+        "min_percent": 97,
+        "max_percent_exclusive": null
+      },
+      {
+        "grade": "A",
+        "min_percent": 93,
+        "max_percent_exclusive": 97
+      },
+      {
+        "grade": "A-",
+        "min_percent": 89,
+        "max_percent_exclusive": 93
+      },
+      {
+        "grade": "B+",
+        "min_percent": 84,
+        "max_percent_exclusive": 89
+      },
+      {
+        "grade": "B",
+        "min_percent": 80,
+        "max_percent_exclusive": 84
+      },
+      {
+        "grade": "B-",
+        "min_percent": 76,
+        "max_percent_exclusive": 80
+      },
+      {
+        "grade": "C+",
+        "min_percent": 73,
+        "max_percent_exclusive": 76
+      },
+      {
+        "grade": "C",
+        "min_percent": 70,
+        "max_percent_exclusive": 73
+      },
+      {
+        "grade": "C-",
+        "min_percent": 67,
+        "max_percent_exclusive": 70
+      },
+      {
+        "grade": "D+",
+        "min_percent": 64,
+        "max_percent_exclusive": 67
+      },
+      {
+        "grade": "D",
+        "min_percent": 60,
+        "max_percent_exclusive": 64
+      },
+      {
+        "grade": "F",
+        "min_percent": null,
+        "max_percent_exclusive": 60
+      }
+    ],
+    "grade_points_mapping": {
+      "A+": 4.0,
+      "A": 4.0,
+      "A-": 3.7,
+      "B+": 3.3,
+      "B": 3.0,
+      "B-": 2.7,
+      "C+": 2.3,
+      "C": 2.0,
+      "C-": 1.7,
+      "D+": 1.3,
+      "D": 1.0,
+      "F": 0.0
+    },
+    "formula": {
+      "course_points": "credit_hours * grade_points",
+      "semester_gpa": "sum of course points / credit hours registered in the semester",
+      "cumulative_gpa": "total points of all courses studied / total credit hours of these courses"
+    },
+    "source": "Articles 20, 22 and 26"
+  },
+  "academic_warnings": {
+    "condition": "cumulative_gpa_below_2.0_at_semester_end",
+    "condition_status": "assumed",
+    "condition_note": "Article 28 says 'a GPA less than 2' without saying semester or cumulative",
+    "first_warning_after_semester": 2,
+    "warning_counting": "consecutive_and_total",
+    "dismissal_consecutive_warnings": 6,
+    "dismissal_total_warnings": 8,
+    "summer_semesters_counted": false,
+    "dismissal_exceptions": {
+      "max_study_years": 10,
+      "last_chance": "two_main_semesters_if_at_least_80_percent_of_credit_hours_completed",
+      "readmission": "once_within_four_semesters"
+    },
+    "source": "Articles 28 and 19"
+  },
+  "graduation_requirements": {
+    "minimum_final_cumulative_gpa": 2.0,
+    "graduation_with_gpa_below_minimum_allowed": false,
+    "total_credit_hours": 156,
+    "min_main_semesters": 8,
+    "max_study_years": 10,
+    "graduation_project": "two_main_semesters",
+    "field_training": {
+      "FT1": {
+        "code": "ELE201",
+        "min_credit_hours_earned": 60
+      },
+      "FT2": {
+        "code": "ELE301",
+        "min_credit_hours_earned": 90,
+        "requires": "ELE201"
+      }
+    },
+    "source": "Articles 13, 15 and 22"
+  },
+  "unconfirmed_policies": [
+    "Limit on the number of retake attempts of a failed course",
+    "Which courses are offered in the summer semester besides field training",
+    "Whether the warning condition uses the semester GPA or the cumulative GPA",
+    "Whether failed courses count toward the semester credit-hour limit (assumed yes)",
+    "Official minimum credit hours per semester (assumed 12)"
+  ]
+}
