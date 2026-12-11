@@ -1,0 +1,17 @@
+student,algorithm,terms,expanded,generated,seconds,limit_reached,shortest_plan
+New student,astar,11,960,1162,6.06,False,True
+New student,ucs,11,1125,1221,6.22,False,True
+New student,bfs,11,894,1125,5.01,False,True
+New student,greedy,12,19,34,0.16,False,False
+Level 1 done,astar,9,312,395,1.49,False,True
+Level 1 done,ucs,9,384,418,1.43,False,True
+Level 1 done,bfs,9,295,384,1.05,False,True
+Level 1 done,greedy,10,19,29,0.15,False,False
+Strong student,astar,7,96,117,0.61,False,True
+Strong student,ucs,7,113,128,0.75,False,True
+Strong student,bfs,7,90,113,0.54,False,True
+Strong student,greedy,8,17,23,0.14,False,False
+Late student,astar,5,21,30,0.12,False,True
+Late student,ucs,5,23,32,0.19,False,True
+Late student,bfs,5,16,23,0.07,False,True
+Late student,greedy,5,5,8,0.04,False,True

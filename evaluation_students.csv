@@ -1,0 +1,11 @@
+student,gpa,status,terms,summer_terms,final_gpa,warnings,replans,seconds,rule_violations
+New student,2.5,ok,11,2,2.7,0.0,0,5.4,0
+Level 1 done,2.8,ok,9,2,2.72,0.0,0,1.5,0
+Strong student,3.6,ok,7,2,3.06,0.0,0,0.8,0
+Struggling (2 failed),1.8,ok,11,2,2.6,2.0,0,2.3,0
+Late student,2.6,ok,5,1,2.64,0.0,0,0.2,0
+Retake in level 3,2.3,ok,8,2,2.63,1.0,0,1.2,0
+Almost graduating,2.4,ok,1,0,2.4,0.0,0,0.0,0
+Edge: 8 warnings,1.2,dismissed,0,0,,,0,0.0,0
+Edge: invalid data,2.5,invalid_student,0,0,,,0,0.0,0
+Edge: already done,2.5,already_done,0,0,,,0,0.0,0

@@ -1,21 +1,28 @@
 """
 app.py - the Streamlit interface. Run with:  streamlit run app.py
 """
+
 import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-ROOT = Path(__file__).resolve().parent.parent       # the project folder (above core/)
-sys.path.insert(0, str(ROOT / "algorithms"))        # astar.py and csp.py live there
+ROOT = Path(__file__).resolve().parent.parent
+ALGORITHMS_DIR = ROOT / "algorithms"
+
+sys.path.insert(0, str(ALGORITHMS_DIR))
 
 import rules
 from csp import plan_position
-from planner import (build_plan, explain_course, load_courses_excel, load_courses_json,
-                     load_courses_sqlserver, load_student,
-                     save_student, selection_reason, term_states)
+from planner import (
+    build_plan, explain_course, load_courses_excel, load_courses_json,
+    load_courses_sqlserver, load_student, save_student,
+    selection_reason, term_states
+)
+from exporters import export_plan_csv, export_plan_json
 from rules import Student, max_credit_hours, validate_courses
+
 
 
 st.set_page_config(page_title="Academic Planner", page_icon="🎓", layout="wide")
@@ -223,6 +230,26 @@ with tab_plan:
                         "Why it was chosen": selection_reason(state, courses, c)} for c in step["courses"]]),
                         hide_index=True)
             st.caption("The GPA values are estimates based on the performance you selected, not a final result.")
+            st.subheader("Export graduation plan")
+            export_json = export_plan_json(student, result, courses)
+            export_csv = export_plan_csv(student, result, courses)
+
+            download_json, download_csv = st.columns(2)
+            download_json.download_button(
+                "Download JSON",
+                data=export_json,
+                file_name=f"graduation_plan_{student.student_id}.json",
+                mime="application/json",
+                key="download_plan_json",
+            )
+            download_csv.download_button(
+                "Download CSV",
+                data=export_csv,
+                file_name=f"graduation_plan_{student.student_id}.csv",
+                mime="text/csv",
+                key="download_plan_csv",
+            )
+
 
 # ---------- 4. Why ----------
 with tab_why:
