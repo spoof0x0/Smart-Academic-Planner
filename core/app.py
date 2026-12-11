@@ -129,6 +129,13 @@ with tab_student:
     gpa = c1.number_input("Current cumulative GPA", 0.0, 4.0, 2.5, 0.01, key="gpa")
     warnings = c1.number_input("Academic warnings so far", 0, 8, 0, key="warnings")
     start_term = c2.selectbox("Next term to register", ["fall", "spring"], key="start_term")
+
+    allow_summer_courses = c2.checkbox(
+        "Allow regular courses in summer",
+        value=False,
+        key="allow_summer_courses"
+    )
+
     scenario_label = c2.selectbox("Expected performance in the coming terms", list(SCENARIOS), index=1, key="scenario")
     scenario = SCENARIOS[scenario_label]
     if scenario == "custom":
@@ -188,7 +195,14 @@ with tab_plan:
                           set(st.session_state.get("failed", [])),
                           set(st.session_state.get("improve", [])))
         with st.spinner("Planning the terms... this can take a few seconds"):
-            result = build_plan(student, courses, start_term, term_gpa, int(sem_done))
+            result = build_plan(
+                student,
+                courses,
+                start_term,
+                term_gpa,
+                int(sem_done),
+                allow_summer_courses=allow_summer_courses
+            )
         st.session_state["result"] = result
         st.session_state["student_used"] = student
 
@@ -210,6 +224,17 @@ with tab_plan:
             k2.metric("Estimated final GPA", f"{sim['final_gpa']:.2f}")
             k3.metric("Expected warnings (total)", sim["warnings"])
             k4.metric("Plan rebuilt after GPA drop", result["replans"])
+
+            stats = result["search_stats"]
+
+            s1, s2, s3 = st.columns(3)
+
+            s1.metric("States Expanded", stats["expanded"])
+            s2.metric("States Generated", stats["generated"])
+            s3.metric(
+                "Search Limit Reached",
+                "Yes" if stats["limit_reached"] else "No"
+            )
 
             df = pd.DataFrame([{"Term": r["term_no"], "Type": r["term"].capitalize(), "Credits": r["credits"],
                                 "Max load": r["max_load"], "Cumulative GPA": r["gpa"],

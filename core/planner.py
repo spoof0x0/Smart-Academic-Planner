@@ -126,13 +126,24 @@ def _next_state(main_term, summer_ok, steps):
     return main_term, summer_ok
 
 
-def build_plan(student, courses, start_term="spring", term_gpa="normal",
-               semesters_completed=2, max_replans=15):
+def build_plan(
+    student,
+    courses,
+    start_term="spring",
+    term_gpa="normal",
+    semesters_completed=2,
+    max_replans=15,
+    allow_summer_courses=False
+):
     # Full pipeline: validate the student, plan with A*, simulate the GPA, and replan whenever
     # the GPA drops enough to lower the maximum load.
     # status: ok / gpa_below_2 / dismissed / invalid_student / already_done / no_plan
     result = {"status": None, "message": "", "steps": [], "simulation": None, "replans": 0}
-
+    result["search_stats"] = {
+        "expanded": 0,
+        "generated": 0,
+        "limit_reached": False,
+    }
     # 1) Check the student's data (Phase 2)
     errors = validate_student(student, courses)
     if errors:
@@ -157,8 +168,20 @@ def build_plan(student, courses, start_term="spring", term_gpa="normal",
     committed, status = [], None
 
     for attempt in range(max_replans):
-        plan = plan_graduation(current, courses, main_term, summer_available=summer_ok)
-        if plan is None:
+        plan = plan_graduation(
+            current,
+            courses,
+            main_term,
+            summer_available=summer_ok,
+            allow_summer_courses=allow_summer_courses
+        )
+        stats = result["search_stats"]
+
+        stats["expanded"] += plan["expanded"]
+        stats["generated"] += plan["generated"]
+        stats["limit_reached"] |= plan["limit_reached"]
+
+        if not plan["steps"]:
             status = "no_plan"
             break
         sim = simulate_plan(current, plan, courses, term_gpa, main_done, consecutive)
